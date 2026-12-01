@@ -5,9 +5,6 @@ import Enums.Size;
 
 public class Cheese extends PremiumTopping {
     private CheeseChoice cheeseType;
-    private boolean extra;
-    Size size;
-
     public Cheese(CheeseChoice cheeseType, Size size, boolean extra) {
         super(extra, size);
         this.cheeseType = cheeseType;

@@ -1,21 +1,27 @@
+import Enums.Crust;
 import Enums.Size;
+import Interfaces.Price;
 import Toppings.*;
-
 import java.util.ArrayList;
 
-public class Pizza {
+public class Pizza implements Price {
     private Size size;
     private ArrayList<RegularTopping> regularToppings=new ArrayList<>();
     private ArrayList<Sauce> sauce=new ArrayList<>();
     private ArrayList<PremiumTopping> premiumToppings=new ArrayList<>();
+    private Crust crust;
     public final String SIDE="Red Pepper";
     Boolean side;
 
-    public Pizza(Size size, boolean side){
+    public Pizza(Crust crust, Size size, boolean side){
+        this.crust=crust;
         this.size=size;
         this.side=side;
 
 
+    }
+    public void addCrust(Crust crust){
+        this.crust=crust;
     }
 
     public  void addRegularToppings(RegularTopping regularTopping){
