@@ -6,6 +6,7 @@ public class Meat extends PremiumTopping {
     private MeatChoice meatChoice;
     private boolean extra;
 
+
     public Meat(MeatChoice meatChoice, boolean extra) {
         this.meatChoice = meatChoice;
         this.extra=extra;
