@@ -3,18 +3,18 @@ import Interfaces.Price;
 import java.util.ArrayList;
 
 public class Order {
-    private ArrayList<Price> prices;
+    private ArrayList<Price> items;
 
     Order(){
-        this.prices=new ArrayList<>();
+        this.items =new ArrayList<>();
     }
-    void addPrice(Price price){
-        prices.add(price);
+    void addItem(Price item){
+        items.add(item);
     }
 
     double getPrice(){
         double sum=0;
-        for (Price p:prices){
+        for (Price p: items){
             sum+=p.getPrice();
         }
         return sum;
@@ -22,7 +22,7 @@ public class Order {
 
     ArrayList<Pizza> getPizzas(){
         ArrayList<Pizza> pizzas=new ArrayList<>();
-        for (Price p:prices){
+        for (Price p: items){
             if(p instanceof Pizza c){
                 pizzas.add(c);
             }
@@ -33,7 +33,7 @@ public class Order {
 
     ArrayList<Drink> drinks(){
         ArrayList<Drink> drinks= new ArrayList<>();
-        for (Price p:prices){
+        for (Price p: items){
             if(p instanceof Drink d){
                 drinks.add(d);
             }
@@ -44,7 +44,7 @@ public class Order {
 
     ArrayList<GarlicKnots> garlicKnots(){
         ArrayList<GarlicKnots> garlicKnots=new ArrayList<>();
-        for(Price p: prices){
+        for(Price p: items){
             if(p instanceof GarlicKnots g){
                 garlicKnots.add(g);
             }

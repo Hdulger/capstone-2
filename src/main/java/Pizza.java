@@ -1,6 +1,6 @@
 import Enums.Size;
-import Toppings.Cheese;
 import Toppings.Meat;
+import Toppings.PremiumTopping;
 import Toppings.RegularTopping;
 
 import java.util.ArrayList;
@@ -8,8 +8,7 @@ import java.util.ArrayList;
 public class Pizza {
     private Size size;
     private ArrayList<RegularTopping> regularToppings=new ArrayList<>();
-    private ArrayList<Cheese> cheese=new ArrayList<>();
-    private ArrayList<Meat> meats=new ArrayList<>();
+    private ArrayList<PremiumTopping> premiumToppings=new ArrayList<>();
     public final String SIDE="Pepper";
     Boolean side;
 
@@ -30,8 +29,10 @@ public class Pizza {
             case LARGE -> 8.5;
 
         };
-        for (Meat a : this.meats) {
-            total += a.getPrice();
+
+        for (PremiumTopping a : this.premiumToppings) {
+            if(a instanceof Meat m)
+             total += m.getPrice();
         }
         return total;
     }

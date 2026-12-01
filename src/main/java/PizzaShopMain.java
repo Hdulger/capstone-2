@@ -15,7 +15,7 @@ public class PizzaShopMain {
 //            System.out.println(d.getName()+" "+
 //            d.getPrice());
 
-        GarlicKnots gN=new GarlicKnots("Garlic knots")
+        GarlicKnots gN=new GarlicKnots();
         Scanner scanner= new Scanner(System.in);
 
         homeScreen(scanner);
