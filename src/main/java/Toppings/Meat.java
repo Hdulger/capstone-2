@@ -16,11 +16,6 @@ public class Meat extends PremiumTopping {
         return meatChoice;
     }
 
-    @Override
-    public boolean isExtra() {
-        return true;
-    }
-
 
     @Override
     public double getPrice() {

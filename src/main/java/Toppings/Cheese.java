@@ -8,16 +8,10 @@ public class Cheese extends PremiumTopping {
     private boolean extra;
     Size size;
 
-    public Cheese(CheeseChoice cheeseType, boolean extra, Size size) {
+    public Cheese(CheeseChoice cheeseType, Size size, boolean extra) {
         super(extra, size);
         this.cheeseType = cheeseType;
     }
-
-    @Override
-    public boolean isExtra() {
-        return true;
-    }
-
 
     @Override
     public double getPrice() {
@@ -28,11 +22,11 @@ public class Cheese extends PremiumTopping {
         };
         if(isExtra){
             if(size==Size.SMALL){
-                price+=30;
+                price+=.30;
             } else if (size==Size.MEDIUM) {
-                price += 60;
+                price +=.60;
             }else {
-                price+=90;}
+                price+=.90;}
 
             }
         return price;
