@@ -1,4 +1,4 @@
-package Toppings;
+package Enums;
 
 public enum Size {
     SMALL,

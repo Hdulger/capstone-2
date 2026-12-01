@@ -1,6 +1,6 @@
-package Toppings;
+package Interfaces;
 
-import Price.Price;
+import Interfaces.Price;
 
 public interface Toppings extends Price {
     void addToppings();

@@ -1,5 +1,5 @@
 package Toppings;
 
-public class Sauce {
+public class Sauce extends RegularTopping {
     private Sauce sauce;
 }

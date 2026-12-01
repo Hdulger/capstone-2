@@ -1,6 +1,6 @@
 
-import Toppings.Crust;
-import Toppings.Size;
+import Enums.Crust;
+import Enums.Size;
 
 import java.util.ArrayList;
 import java.util.Scanner;
@@ -14,6 +14,8 @@ public class PizzaShopMain {
 //        for (Drink d: drinks){
 //            System.out.println(d.getName()+" "+
 //            d.getPrice());
+
+        GarlicKnots gN=new GarlicKnots("Garlic knots")
         Scanner scanner= new Scanner(System.in);
 
         homeScreen(scanner);
@@ -43,7 +45,8 @@ public class PizzaShopMain {
         }
 
     private static void OrderScreen(Scanner scanner) {
-        int choice;
+        ArrayList <Order> orders=new ArrayList<>();
+        String choice;
         String screen= """
                 Please enter your choice:
                 1) Add Pizza
@@ -56,14 +59,14 @@ public class PizzaShopMain {
         boolean x=false;
         do {
             System.out.println(screen);
-            choice=scanner.nextInt();
+            choice=scanner.nextLine();
             switch (choice) {
-                case 1 -> addPizza();
-                case 2 ->addDrink();
-                case 3-> addGarlicKnots();
-                case 4-> orderDetail_Price();
-                case 0 -> x=true;//cancelOrder(scanner);
-                default -> System.out.println("Please enter a valid query");
+                case "1" -> addPizza(orders, scanner);
+                case "2" ->addDrink();
+                case "3"-> addGarlicKnots();
+                case "4"-> orderDetail_Price();
+                case "0" -> x=true;//cancelOrder(scanner);
+                default -> System.out.println("Please enter a valid query!");
 
             }
         }while(!x);
@@ -72,8 +75,8 @@ public class PizzaShopMain {
 
 
 
-    private static void addPizza(ArrayList<Order> pizzas, Scanner scanner) {
-        String crustChoice;
+    public static void addPizza(ArrayList<Order> pizzas, Scanner scanner) {
+
         String crust = """
         -------Crust------------Size--------Premium Toppings---------RegularToppings------Sauce-------Sides----
                 Thin            Small     Meats     | Cheese          Onions               Marinara   Red Pepper
@@ -85,24 +88,61 @@ public class PizzaShopMain {
                                           Meatball                    Basil
                                                                       Pineapple
                                                                       Anchovies
-               ---Other Prodcuts----
-               Drinks              Garlic Knot
-          S=$2.00/M=$2.50/L=$3.00    $1.50
-               Coca Cola
-               Lemonade
-               Water
                 """;
-        crustChoice =scanner.nextLine();
+        System.out.println("Please enter your crust choice by its initial");
+        String crustChoice=scanner.nextLine();
+        boolean done=false;
+        Crust crusty = null;
+        do {
+            System.out.println(crust);
+            switch (crustChoice) {
+                case "1" -> crusty = Crust.THIN;
+                case "2" -> crusty = Crust.REGULAR;
+                case "3" -> crusty = Crust.THICK;
+                case "4" -> crusty = Crust.CAULIFLOWER;
+                default ->done=false;
+            }
+        }while(!done);
 
-        Crust crusty = switch (crustChoice) {
-            case "1" -> Crust.THIN;
-            case "2" -> Crust.REGULAR;
-            case "3"-> Crust.THICK;
-            case "4" -> Crust.CAULIFLOWER;
-            default ->System.out.println("Please enter a valid query");
-        };
+        String ocrustChoice=scanner.nextLine();
+
+
     }
-    private static void addDrink() {
+    public static void addDrink(ArrayList<Drink>drinks, Scanner scanner) {
+        String drinkDisplay= """
+                 ---Other Products----
+                     Drinks
+                S=$2.00/M=$2.50/L=$3.00
+                     Coca Cola
+                     Lemonade
+                     Water
+                     Please enter your choice of drink(C/L/W):
+                """;
+        System.out.println(drinkDisplay);
+        String typeChoice=scanner.nextLine();
+        String drink=switch (typeChoice){
+            case "C" ->"Coca Cola";
+            case "L"->"Lemonade";
+            case "W" -> "Water";
+            default -> null;
+        };
+        if(drink==null){
+            System.out.println("Please check your input and try again.");
+        }
+        System.out.println("Please enter your drink size(S/M/L):");
+        String sizeChoice=scanner.nextLine();
+        Size size=switch (sizeChoice){
+            case "S"->Size.SMALL;
+            case "M"->Size.MEDIUM;
+            case "L"->Size.LARGE;
+            default -> null;
+        };
+        if (size==null){
+            System.out.println("Please check drink size and try again.");
+        }
+
+        
+
     }
     private static void addGarlicKnots() {
     }

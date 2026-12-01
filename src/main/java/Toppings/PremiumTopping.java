@@ -1,15 +1,17 @@
 package Toppings;
 
-public abstract class PremiumTopping implements Toppings {
+import Enums.Size;
+
+public abstract class PremiumTopping implements Interfaces.Toppings{
     boolean isExtra;
 
+
     public boolean isExtra() {
-        return isExtra;
+        return true;
     }
 
-    public void setExtra(boolean extra) {
-        isExtra = extra;
-    }
+
+
 
 
 }

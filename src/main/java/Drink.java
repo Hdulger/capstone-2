@@ -1,20 +1,19 @@
-import Price.Price;
-import Toppings.Size;
+import Interfaces.Price;
+import Enums.Size;
 
 public class Drink implements Price {
     private Size size;
     private String name;
 
-    public String getName() {
-        return name;
-    }
 
 
 
     public Drink(String name, Size size) {
         this.name=name;
         this.size = size;
+
     }
+
 
     @Override
     public  double getPrice() {

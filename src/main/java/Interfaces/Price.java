@@ -1,6 +1,4 @@
-package Price;
-
-import Toppings.Size;
+package Interfaces;
 
 public interface Price {
     double getPrice();
