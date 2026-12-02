@@ -1,6 +1,6 @@
 package Enums;
 
-public enum SauceChoice {
+public enum Sauce {
     MARINARA,
     ALFREDO,
     PESTO,

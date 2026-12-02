@@ -2,7 +2,7 @@ import Interfaces.Price;
 
 import java.util.ArrayList;
 
-public class Order {
+public class Order{
     private ArrayList<Price> items;
 
     Order(){
@@ -12,7 +12,7 @@ public class Order {
         items.add(item);
     }
 
-    double getPrice(){
+    public double getPrice(){
         double sum=0;
         for (Price p: items){
             sum+=p.getPrice();
@@ -31,7 +31,7 @@ public class Order {
     }
 
 
-    ArrayList<Drink> drinks(){
+    ArrayList<Drink> getDrinks(){
         ArrayList<Drink> drinks= new ArrayList<>();
         for (Price p: items){
             if(p instanceof Drink d){
@@ -42,7 +42,7 @@ public class Order {
 
     }
 
-    ArrayList<GarlicKnots> garlicKnots(){
+    ArrayList<GarlicKnots> getGarlicKnots(){
         ArrayList<GarlicKnots> garlicKnots=new ArrayList<>();
         for(Price p: items){
             if(p instanceof GarlicKnots g){
@@ -51,6 +51,7 @@ public class Order {
         }
         return garlicKnots;
     }
+
 
 
 

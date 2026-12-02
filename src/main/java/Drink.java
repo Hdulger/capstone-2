@@ -1,19 +1,19 @@
+import Enums.Flavor;
 import Interfaces.Price;
 import Enums.Size;
 
 public class Drink implements Price {
     private Size size;
-    private String name;
+    private Flavor flavor;
 
-
-
-
-    public Drink(String name, Size size) {
-        this.name=name;
-        this.size = size;
-
+    public Flavor getFlavor() {
+        return flavor;
     }
 
+    public Drink(Flavor flavor, Size size) {
+        this.flavor =flavor;
+        this.size = size;
+    }
 
     @Override
     public  double getPrice() {
@@ -25,8 +25,4 @@ public class Drink implements Price {
         }
         return price;
     }
-
-
-
-
 }
