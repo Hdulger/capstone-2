@@ -38,7 +38,7 @@ public class PizzaShopMain {
         }
 
     private static void OrderScreen(Scanner scanner) {
-        ArrayList <Order> orders=new ArrayList<>();
+       Order orders=new Order();
         ArrayList<Drink> drinks=new ArrayList<>();
         String choice;
         String screen= """
@@ -69,7 +69,7 @@ public class PizzaShopMain {
 
 
 
-    public static void addPizza(ArrayList<Order> pizzas, Scanner scanner) {
+    public static void addPizza(Order order, Scanner scanner) {
         HashMap<String, String> toppingsByCode = new HashMap<>();
 
         String crust = """
@@ -96,6 +96,16 @@ public class PizzaShopMain {
             }
         System.out.println("Please enter size(S/M/L)");
         String size=scanner.nextLine().trim().toUpperCase();
+        Size sizeInput=switch (size){
+            case "S" ->Size.SMALL;
+            case "M"->Size.MEDIUM;
+            case "L"->Size.LARGE;
+            default -> null;
+
+        };
+        if(sizeInput==null){
+            System.out.println("Please enter a vaid input.");
+        }
         System.out.println("Please enter the Topping Choice starting by meat choice and by comma:");
         String toppings=scanner.nextLine().trim().toUpperCase();
         String[] toppingChoices=toppings.split(Pattern.quote(","));
@@ -105,9 +115,9 @@ public class PizzaShopMain {
 
         System.out.println("Would you like a side? (Y/N)");
         String side=scanner.nextLine();
-        if(side.equalsIgnoreCase("y")){
+        if("Y".equalsIgnoreCase(side)){
            // Order order1=
-        } else if(side.equalsIgnoreCase("n")) {
+        } else if("N".equalsIgnoreCase(side)) {
             //don`t add
         }else{
             System.out.println("Please enter a valid input.");
@@ -135,6 +145,11 @@ public class PizzaShopMain {
         toppingsByCode.put("T18", "Basil");
         toppingsByCode.put("T19", "Pineapple");
         toppingsByCode.put("T20", "Anchovies");
+        System.out.println(sauce);
+
+        order.addItem(new Pizza(crusty, sizeInput));
+
+
     }
     public static void addDrink(ArrayList<Drink>drinks, Scanner scanner) {
         String drinkDisplay= """
