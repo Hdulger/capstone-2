@@ -2,11 +2,14 @@
 import Enums.Crust;
 import Enums.Flavor;
 import Enums.Size;
+import Interfaces.Toppings;
+import Toppings.Meat;
 
 import java.util.ArrayList;
 import java.util.HashMap;
 import java.util.Scanner;
 import java.util.regex.Pattern;
+
 
 public class PizzaShopMain {
     public static void main(String[] args) {
@@ -16,7 +19,7 @@ public class PizzaShopMain {
        }
 
     public static void homeScreen(Scanner scanner)  {
-        int choice;
+        String choice;
         String screen= """
                 Please enter your choice:
                 1)New Order
@@ -26,10 +29,10 @@ public class PizzaShopMain {
         boolean x=false;
         do {
             System.out.println(screen);
-            choice=scanner.nextInt();
+            choice=scanner.nextLine();
             switch (choice) {
-                case 1 -> OrderScreen(scanner);
-                case 0 ->x=true;
+                case "1" -> OrderScreen(scanner);
+                case "0" ->x=true;
                 default -> System.out.println("Please enter a valid query");
 
             }
@@ -38,7 +41,7 @@ public class PizzaShopMain {
         }
 
     private static void OrderScreen(Scanner scanner) {
-       Order orders=new Order();
+        Order orders= new Order();
         ArrayList<Drink> drinks=new ArrayList<>();
         String choice;
         String screen= """
@@ -53,12 +56,12 @@ public class PizzaShopMain {
         boolean x=false;
         do {
             System.out.println(screen);
-            choice=scanner.nextLine();
+            choice=scanner.nextLine().trim();
             switch (choice) {
                 case "1" -> addPizza(orders, scanner);
-                case "2" ->addDrink(drinks, scanner);
-                case "3"-> addGarlicKnots();
-                case "4"-> orderDetail_Price();
+                case "2" ->addDrink(orders, scanner);
+                case "3"-> addGarlicKnots(orders, scanner);
+                case "4"-> orderDetail_Price(orders);
                 case "0" -> x=true;//cancelOrder(scanner);
                 default -> System.out.println("Please enter a valid query!");
 
@@ -72,6 +75,7 @@ public class PizzaShopMain {
     public static void addPizza(Order order, Scanner scanner) {
         HashMap<String, String> toppingsByCode = new HashMap<>();
 
+
         String crust = """
         -------Crust------------Size--------Premium Toppings---------RegularToppings------Sauce-------Sides----
              1-Thin            Small     Meats       |    Cheese        T12-Onions       A-Marinara  R-Red Pepper
@@ -82,9 +86,10 @@ public class PizzaShopMain {
                                          T5-Chicken  | T11-Feta         T17-Spinach      F-Olive Oil
                                          T6-Meatball                    T18-Basil
                                                                         T19-Pineapple
-        "Please enter your crust choice first"                          T20-Anchovies
+        Please enter your crust choice (1-4):                           T20-Anchovies
         """;
-        Crust crusty = null;
+
+            Crust crusty = null;
             System.out.println(crust);
             String crustChoice=scanner.nextLine().trim();
             switch (crustChoice) {
@@ -94,33 +99,24 @@ public class PizzaShopMain {
                 case "4" -> crusty = Crust.CAULIFLOWER;
                 default -> System.out.println("Invalid entry");
             }
-        System.out.println("Please enter size(S/M/L)");
-        String size=scanner.nextLine().trim().toUpperCase();
-        Size sizeInput=switch (size){
-            case "S" ->Size.SMALL;
-            case "M"->Size.MEDIUM;
-            case "L"->Size.LARGE;
-            default -> null;
+            if(crust!=null)
+                System.out.println("Please enter size(S/M/L)");
+                String size=scanner.nextLine().trim().toUpperCase();
+                Size sizeInput=switch (size){
+                case "S" ->Size.SMALL;
+                case "M"->Size.MEDIUM;
+                case "L"->Size.LARGE;
+                default -> null;
 
-        };
+            };
+
         if(sizeInput==null){
-            System.out.println("Please enter a vaid input.");
+            System.out.println("Please enter a valid input.");
         }
         System.out.println("Please enter the Topping Choice starting by meat choice and by comma:");
         String toppings=scanner.nextLine().trim().toUpperCase();
-        String[] toppingChoices=toppings.split(Pattern.quote(","));
-
-        System.out.println("What kind of sauce would you like ");
-        String sauce=scanner.nextLine();
-
-        System.out.println("Would you like a side? (Y/N)");
-        String side=scanner.nextLine();
-        if("Y".equalsIgnoreCase(side)){
-           // Order order1=
-        } else if("N".equalsIgnoreCase(side)) {
-            //don`t add
-        }else{
-            System.out.println("Please enter a valid input.");
+        if(!toppings.isBlank()){
+            String[] toppingChoices=toppings.split(Pattern.quote(","));
         }
         //Meats
         toppingsByCode.put("T1", "Pepperoni");
@@ -145,58 +141,107 @@ public class PizzaShopMain {
         toppingsByCode.put("T18", "Basil");
         toppingsByCode.put("T19", "Pineapple");
         toppingsByCode.put("T20", "Anchovies");
-        System.out.println(sauce);
+
+
+        System.out.println("What kind of sauce would you like ");
+        String sauce=scanner.nextLine();
+
+        System.out.println("Would you like a side? (Y/N)");
+        String side=scanner.nextLine();
+        if("Y".equalsIgnoreCase(side)){
+           // Order order1=
+        } else if("N".equalsIgnoreCase(side)) {
+            //don`t add
+        }else{
+            System.out.println("Please enter a valid input.");
+        }
+
+        Pizza pizza=new Pizza(crusty, sizeInput);
+
 
         order.addItem(new Pizza(crusty, sizeInput));
 
-
     }
-    public static void addDrink(ArrayList<Drink>drinks, Scanner scanner) {
+    public static void addDrink(Order order, Scanner scanner) {
+
         String drinkDisplay= """
                  ---Other Products----
-                     Drinks
+                       Drinks
                 S=$2.00/M=$2.50/L=$3.00
-                     Coca Cola
+                     Pepsi
                      Lemonade
                      Water
-                     Please enter your choice of drink(C/L/W):
+                     Please enter your choice of drink(P/L/W):
                 """;
-        System.out.println(drinkDisplay);
-        String typeChoice=scanner.nextLine().trim().toLowerCase();
-        String drink=switch (typeChoice){
-            case "C" ->"Coca Cola";
-            case "L"->"Lemonade";
-            case "W" -> "Water";
-            default -> null;
-        };
-        if(drink==null){
-            System.out.println("Please check your input and try again.");
+        boolean done=false;
+        do {
+            System.out.println(drinkDisplay);
+            String typeChoice = scanner.nextLine().trim().toUpperCase();
+            Flavor flavor = switch (typeChoice) {
+                case "C" -> Flavor.Pepsi;
+                case "L" -> Flavor.Lemonade;
+                case "W" -> Flavor.Water;
+                default -> null;
+            };
+            if (flavor == null) {
+                done=true;
+                System.out.println("Please check your input and try again.");
+            }
+            System.out.println("Please enter your drink size(S/M/L):");
+            String sizeChoice = scanner.nextLine().trim().toUpperCase();
+            Size size = switch (sizeChoice) {
+                case "S" -> Size.SMALL;
+                case "M" -> Size.MEDIUM;
+                case "L" -> Size.LARGE;
+                default -> null;
+            };
+            if (size == null) {
+                System.out.println("Please check drink size and try again.");
+            }
+            order.addItem(new Drink(flavor, size));
+        }while(!done);
+
+        System.out.println(order.getPrice());
+    }
+    private static void addGarlicKnots(Order order, Scanner scanner) {
+        System.out.println("Would you like a garlic knot? (Y/N)");
+        String garlicKnot=scanner.nextLine().trim().toUpperCase();
+        if (garlicKnot.equalsIgnoreCase("Y")) {
+            System.out.println("How many would you like?");
+            int quantity = Integer.parseInt(scanner.nextLine().trim());
+
+            double  total=0;
+            if (quantity > 0) {
+
+                for (int i = 0; i < quantity; i++) {
+
+                    GarlicKnots garlicKnots= new GarlicKnots();
+                    order.addItem(garlicKnots);
+                    total = total + garlicKnots.getPrice();
+                }
+
+                System.out.println(quantity+ " garlic knots added to your order");
+                System.out.printf("Garlic knots total: $%.2f%n", total);
+            } else {
+                System.out.println("Please enter at least 1.");
+            }
+        } else if (garlicKnot.equalsIgnoreCase("N")) {
+            System.out.println("Okay!");
+        } else {
+            System.out.println("Please enter Y or N.");
         }
-        System.out.println("Please enter your drink size(S/M/L):");
-        String sizeChoice=scanner.nextLine();
-        Size size=switch (sizeChoice){
-            case "S"->Size.SMALL;
-            case "M"->Size.MEDIUM;
-            case "L"->Size.LARGE;
-            default -> null;
-        };
-        if (size==null){
-            System.out.println("Please check drink size and try again.");
-        }
+        System.out.println("\n");
+
 
 
 
     }
-    private static void addGarlicKnots() {
-    }
-    private static void orderDetail_Price() {
+    private static void orderDetail_Price( Order order) {
+
+
+        System.out.println(order.getPrice());
     }
 
-    private static void cancelOrder(Scanner scanner) {
-        //remove the order from the list and go back to home screen
-
-        homeScreen(scanner);
-    }
 
 
 
