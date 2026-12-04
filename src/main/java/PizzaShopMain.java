@@ -157,23 +157,31 @@ public class PizzaShopMain {
                 case "D" -> sauce = Sauce.BBQ;
                 case "E" -> sauce = Sauce.BUFFALO;
                 case "F" -> sauce = Sauce.OLIVE_OIL;
-                default -> System.out.println("Please enter a valid choice");
+                default -> System.out.println("Please enter a valid choice. What kind of sauce would you like(A-B): ");
             }
         } while(sauce == null);
+        pizza.addSauce(sauce);
 
 
         HashSet<Side> sides= new HashSet<>();
-        String side=null;
+        String sideInput=null;
 
-        do {
-            System.out.print("Would you like to add Parmesan(P) or Red Pepper(R)? Press N for no:");
-            String sideInput = scanner.nextLine().trim().toUpperCase();
+        System.out.print("Would you like to add Parmesan(P) or Red Pepper(R)? Press N for no:");
+        sideInput = scanner.nextLine().trim().toUpperCase();
+        switch (sideInput) {
+            case "P" -> sides.add(Side.PARMESAN);
+            case "R" -> sides.add(Side.RED_PEPPER);
+            case "N" -> {
+            }
+            default -> System.out.println("Please enter a valid entry");
+        }
+        pizza.setSide(sides);
 
 
-            order.addItem(new Pizza(crusty, sizeInput));
+        order.addItem(new Pizza(crusty, sizeInput));
         }
 
-    }
+
 
     public static void addDrink(Order order, Scanner scanner) {
 
