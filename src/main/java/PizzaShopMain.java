@@ -1,5 +1,6 @@
 import Enums.*;
 import java.util.HashMap;
+import java.util.HashSet;
 import java.util.Scanner;
 import java.util.regex.Pattern;
 
@@ -137,21 +138,40 @@ public class PizzaShopMain {
         String toppings = scanner.nextLine().trim().toUpperCase();
         String[] toppingChoices = toppings.split(Pattern.quote(","));
 
-        System.out.print("What kind of sauce would you like ");
-        String sauce = scanner.nextLine();
+        for(String topping :toppingChoices){
+            if(meats.containsKey(topping)){
+                MeatChoice meat=meats.get(topping);
 
-        System.out.print("Would you like a side? (Y/N)");
-        String side = scanner.nextLine();
-        if ("Y".equalsIgnoreCase(side)) {
-            // Order order1=
-        } else if ("N".equalsIgnoreCase(side)) {
-            //don`t add
-        } else {
-            System.out.println("Please enter a valid input.");
+            }
         }
 
 
-        order.addItem(new Pizza(crusty, sizeInput));
+        Sauce sauce=null;
+        do{
+        System.out.print("What kind of sauce would you like(A-B): ");
+        String sauceInput = scanner.nextLine().trim().toUpperCase();
+            switch (sauceInput) {
+                case "A" -> sauce = Sauce.MARINARA;
+                case "B" -> sauce = Sauce.ALFREDO;
+                case "C" -> sauce = Sauce.PESTO;
+                case "D" -> sauce = Sauce.BBQ;
+                case "E" -> sauce = Sauce.BUFFALO;
+                case "F" -> sauce = Sauce.OLIVE_OIL;
+                default -> System.out.println("Please enter a valid choice");
+            }
+        } while(sauce == null);
+
+
+        HashSet<Side> sides= new HashSet<>();
+        String side=null;
+
+        do {
+            System.out.print("Would you like to add Parmesan(P) or Red Pepper(R)? Press N for no:");
+            String sideInput = scanner.nextLine().trim().toUpperCase();
+
+
+            order.addItem(new Pizza(crusty, sizeInput));
+        }
 
     }
 
