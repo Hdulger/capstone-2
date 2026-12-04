@@ -304,6 +304,8 @@ public class PizzaShopMain {
 
 
         System.out.print("Your total is: $" + order.getPrice());
+        Receipt receipt=new Receipt();
+        receipt.print(order);
     }
 
 
