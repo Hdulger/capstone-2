@@ -140,7 +140,8 @@ public class PizzaShopMain {
 
         for(String topping :toppingChoices){
             if(meats.containsKey(topping)){
-                MeatChoice meat=meats.get(topping);
+                MeatChoice meatCode=meats.get(topping);
+
 
             }
         }
