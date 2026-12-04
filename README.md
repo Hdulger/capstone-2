@@ -78,6 +78,9 @@
 ```
 
 ## How My UML Diagram Evolved!
+**Before**
 <img width="1264" height="794" alt="Image 11-28-26 at 8 55 AM" src="https://github.com/user-attachments/assets/2bcf7f71-fa42-416f-9042-4fdea552cce9" />
+**After**
+<img width="1890" height="1244" alt="Image 11-27-26 at 8 18 AM" src="https://github.com/user-attachments/assets/a3b01539-2ffa-4013-86df-1405f0d6aa01" />
 
 
