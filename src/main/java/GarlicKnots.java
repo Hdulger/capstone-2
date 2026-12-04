@@ -3,11 +3,11 @@ import Interfaces.Price;
 public class GarlicKnots implements Price {
 
 
-     public String getName(){
-         return "Garlic Knots";
-     }
+    public String getName() {
+        return "Garlic Knots";
+    }
 
-    public  double getPrice() {
+    public double getPrice() {
         return 1.50;
     }
 }
