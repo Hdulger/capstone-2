@@ -137,7 +137,7 @@ public class PizzaShopMain {
         regularToppings.put("T19", RegularTopping.PINEAPPLE);
         regularToppings.put("T20", RegularTopping.ANCHOVIES);
 
-        System.out.print("Please enter the toppings separated by comma(T1, T2):");
+
         System.out.print("Which meats would you like (T1-T6)? ");
         String meatInput = scanner.nextLine().toUpperCase();
 
@@ -147,36 +147,26 @@ public class PizzaShopMain {
         System.out.print("Which regular toppings would you like (T12-T20)? ");
         String regularInput = scanner.nextLine().toUpperCase();
 
-        System.out.print("Which selected meats would you like extra? ");
-        String extraMeatInput = scanner.nextLine().toUpperCase();
+        System.out.print("Would you like extra meat (Y/N)? ");
+        String extraMeatAnswer = scanner.nextLine().trim();
+        boolean extraMeat = extraMeatAnswer.equalsIgnoreCase("Y");
 
-        HashSet<String> extraMeats = new HashSet<>();
-        for (String t1T6 : extraMeatInput.split(",")) {
-            extraMeats.add(t1T6.trim());
-        }
-
-        System.out.print("Which selected cheeses would you like extra? ");
+        System.out.print("Would you like extra cheese? ");
         String extraCheeseInput = scanner.nextLine().toUpperCase();
-
-        HashSet<String> extraCheeses = new HashSet<>();
-        for (String t7T11 : extraCheeseInput.split(",")) {
-            extraCheeses.add(t7T11.trim());
-        }
-
+        boolean extraCheese = extraMeatAnswer.equalsIgnoreCase("Y");
         String[] toppingChoices = (meatInput + "," + cheeseInput + "," + regularInput).split(",");
+
 
         for (String topping : toppingChoices) {
             topping = topping.trim();
 
             if (meats.containsKey(topping)) {
                 MeatChoice meat = meats.get(topping);
-                boolean extra = extraMeats.contains(topping);
-                pizza.addPremiumToppings(new Meat(meat, extra, sizeInput));
+                pizza.addPremiumToppings(new Meat(meat, extraMeat, sizeInput));
 
             } else if (cheeses.containsKey(topping)) {
                 CheeseChoice cheese = cheeses.get(topping);
-                boolean extra = extraCheeses.contains(topping);
-                pizza.addPremiumToppings(new Cheese(cheese, sizeInput, extra));
+                pizza.addPremiumToppings(new Cheese(cheese, sizeInput, extraCheese));
 
             } else if (regularToppings.containsKey(topping)) {
                 RegularTopping regularTopping = regularToppings.get(topping);
@@ -186,7 +176,6 @@ public class PizzaShopMain {
                 System.out.println("Invalid topping: " + topping);
             }
         }
-
 
         Sauce sauce = null;
         do {
@@ -301,10 +290,8 @@ public class PizzaShopMain {
     }
 
     private static void orderDetail_Price(Order order) {
-
-
-        System.out.print("Your total is: $" + order.getPrice());
-        Receipt receipt=new Receipt();
+        System.out.print("Your total is: $" + order.getPrice() + "\n");
+        Receipt receipt = new Receipt();
         receipt.print(order);
     }
 
