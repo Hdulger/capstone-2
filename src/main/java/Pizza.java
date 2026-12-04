@@ -41,9 +41,9 @@ public class Pizza implements Price {
 
     public double getPrice() {
         double total = switch (size) {
-            case SMALL -> 5.00;
-            case MEDIUM -> 7;
-            case LARGE -> 8.5;
+            case SMALL -> 8.00;
+            case MEDIUM -> 12;
+            case LARGE -> 16.5;
         };
 
         for (PremiumTopping a : this.premiumToppings) {

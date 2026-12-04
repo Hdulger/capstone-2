@@ -1,4 +1,7 @@
 import Enums.*;
+import Toppings.Cheese;
+import Toppings.Meat;
+
 import java.util.HashMap;
 import java.util.HashSet;
 import java.util.Scanner;
@@ -135,22 +138,60 @@ public class PizzaShopMain {
         regularToppings.put("T20", RegularTopping.ANCHOVIES);
 
         System.out.print("Please enter the toppings separated by comma(T1, T2):");
-        String toppings = scanner.nextLine().trim().toUpperCase();
-        String[] toppingChoices = toppings.split(Pattern.quote(","));
+        System.out.print("Which meats would you like (T1-T6)? ");
+        String meatInput = scanner.nextLine().toUpperCase();
 
-        for(String topping :toppingChoices){
-            if(meats.containsKey(topping)){
-                MeatChoice meatCode=meats.get(topping);
+        System.out.print("Which cheeses would you like (T7-T11)? ");
+        String cheeseInput = scanner.nextLine().toUpperCase();
 
+        System.out.print("Which regular toppings would you like (T12-T20)? ");
+        String regularInput = scanner.nextLine().toUpperCase();
 
+        System.out.print("Which selected meats would you like extra? ");
+        String extraMeatInput = scanner.nextLine().toUpperCase();
+
+        HashSet<String> extraMeats = new HashSet<>();
+        for (String t1T6 : extraMeatInput.split(",")) {
+            extraMeats.add(t1T6.trim());
+        }
+
+        System.out.print("Which selected cheeses would you like extra? ");
+        String extraCheeseInput = scanner.nextLine().toUpperCase();
+
+        HashSet<String> extraCheeses = new HashSet<>();
+        for (String t7T11 : extraCheeseInput.split(",")) {
+            extraCheeses.add(t7T11.trim());
+        }
+
+        String[] toppingChoices = (meatInput + "," + cheeseInput + "," + regularInput).split(",");
+
+        for (String topping : toppingChoices) {
+            topping = topping.trim();
+
+            if (meats.containsKey(topping)) {
+                MeatChoice meat = meats.get(topping);
+                boolean extra = extraMeats.contains(topping);
+                pizza.addPremiumToppings(new Meat(meat, extra, sizeInput));
+
+            } else if (cheeses.containsKey(topping)) {
+                CheeseChoice cheese = cheeses.get(topping);
+                boolean extra = extraCheeses.contains(topping);
+                pizza.addPremiumToppings(new Cheese(cheese, sizeInput, extra));
+
+            } else if (regularToppings.containsKey(topping)) {
+                RegularTopping regularTopping = regularToppings.get(topping);
+                pizza.addRegularToppings(regularTopping);
+
+            } else if (!topping.isBlank()) {
+                System.out.println("Invalid topping: " + topping);
             }
         }
 
 
-        Sauce sauce=null;
-        do{
-        System.out.print("What kind of sauce would you like(A-B): ");
-        String sauceInput = scanner.nextLine().trim().toUpperCase();
+        Sauce sauce = null;
+        do {
+            System.out.print("What kind of sauce would you like(A-B): ");
+            String sauceInput = scanner.nextLine().trim().toUpperCase();
             switch (sauceInput) {
                 case "A" -> sauce = Sauce.MARINARA;
                 case "B" -> sauce = Sauce.ALFREDO;
@@ -160,12 +201,12 @@ public class PizzaShopMain {
                 case "F" -> sauce = Sauce.OLIVE_OIL;
                 default -> System.out.println("Please enter a valid choice. What kind of sauce would you like(A-B): ");
             }
-        } while(sauce == null);
+        } while (sauce == null);
         pizza.addSauce(sauce);
 
 
-        HashSet<Side> sides= new HashSet<>();
-        String sideInput=null;
+        HashSet<Side> sides = new HashSet<>();
+        String sideInput = null;
 
         System.out.print("Would you like to add Parmesan(P) or Red Pepper(R)? Press N for no:");
         sideInput = scanner.nextLine().trim().toUpperCase();
@@ -179,9 +220,8 @@ public class PizzaShopMain {
         pizza.setSide(sides);
 
 
-        order.addItem(new Pizza(crusty, sizeInput));
-        }
-
+        order.addItem(pizza);
+    }
 
 
     public static void addDrink(Order order, Scanner scanner) {
